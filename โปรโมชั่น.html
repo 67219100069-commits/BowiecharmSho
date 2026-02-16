@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>โปรโมชั่น</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .promo-box {
+            width: 500px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .promo {
+            border: 2px dashed #ff69b4;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .promo h3 {
+            color: #ff1493;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+        .result {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎉Promotion</h1>
+
+<div class="promo-box">
+
+    <div class="promo">
+        <h3>โปรลด 10%</h3>
+        ซื้อสินค้าครบ 100 บาท ลดทันที 10%
+    </div>
+
+    <div class="promo">
+        <h3>โปรส่งฟรี</h3>
+        ซื้อครบ 200 บาท จัดส่งฟรี
+    </div>
+
+    <hr>
+
+    <label>กรอกรหัสโปรโมชั่น</label>
+    <input type="text" id="promoCode" placeholder="เช่น SALE10">
+    <button onclick="usePromo()">ใช้โปรโมชั่น</button>
+    <a href="รีวิวสินค้า.html"><img src="home1.5.png" width="95" height="48" alt=""/></a>
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+function usePromo() {
+    let code = document.getElementById("promoCode").value;
+    let result = document.getElementById("result");
+
+    if (code === "SALE10") {
+        result.innerHTML = "🎊 ได้รับส่วนลด 10% เรียบร้อย";
+        result.style.color = "green";
+    } else if (code === "FREE") {
+        result.innerHTML = "🚚 ได้รับสิทธิ์จัดส่งฟรี";
+        result.style.color = "green";
+    } else {
+        result.innerHTML = "❌ รหัสโปรโมชั่นไม่ถูกต้อง";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>

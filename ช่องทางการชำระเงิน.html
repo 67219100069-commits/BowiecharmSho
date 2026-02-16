@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ช่องทางการชำระเงิน</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff7f0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .box {
+            width: 400px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .method {
+            margin: 10px 0;
+        }
+        .detail {
+            margin-top: 15px;
+            padding: 10px;
+            background: #fce4ec;
+            display: none;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+    </style>
+</head>
+<body>
+
+<h1>💳 Payment Channel</h1>
+
+<div class="box">
+    <div class="method">
+        <input type="radio" name="pay" onclick="showPayment('cash')"> เงินสด
+    </div>
+
+    <div class="method">
+        <input type="radio" name="pay" onclick="showPayment('bank')"> โอนเงินผ่านธนาคาร
+    </div>
+
+    <div class="method">
+        <input type="radio" name="pay" onclick="showPayment('qr')"> QR Code
+    </div>
+
+    <div id="cash" class="detail">
+        ชำระเงินสดเมื่อรับสินค้า
+    </div>
+
+    <div id="bank" class="detail">
+        ธนาคาร: กสิกรไทย <br>
+        เลขบัญชี: 123-4-56789-0 <br>
+        ชื่อบัญชี: ร้านตัวอย่าง
+    </div>
+
+    <div id="qr" class="detail">
+        สแกน QR Code เพื่อชำระเงิน <br>
+        (แนบรูป QR Code ตรงนี้)
+    </div>
+
+  <button onclick="confirmPay()">ยืนยันการชำระเงิน</button>
+<a href="โปรโมชั่น.html"><img src="21.png" width="111" height="49" alt=""/></a></div>
+
+<script>
+function showPayment(type) {
+    document.getElementById("cash").style.display = "none";
+    document.getElementById("bank").style.display = "none";
+    document.getElementById("qr").style.display = "none";
+
+    document.getElementById(type).style.display = "block";
+}
+
+function confirmPay() {
+    alert("ยืนยันการชำระเงินเรียบร้อย");
+}
+</script>
+
+</body>
+</html>
